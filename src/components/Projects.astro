@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import SectionLabel from './SectionLabel.astro';
+import Icon from './Icon.astro';
+import type { Dictionary } from '../i18n';
+import misFinanzas from '../assets/projects/mis-finanzas.jpg';
+import tuProfe from '../assets/projects/tu-profe.jpg';
+
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const p = t.projects;
+const images: Record<string, ImageMetadata> = { 'mis-finanzas': misFinanzas, 'tu-profe': tuProfe };
+---
+
+<section id="projects" class="section section--tint" aria-labelledby="projects-title">
+  <div class="wrap">
+    <SectionLabel text={p.label} />
+    <h2 id="projects-title" class="sec-title sec-title--xl reveal">{p.title}</h2>
+    <p class="projects__intro reveal">{p.intro}</p>
+
+    <div class="projects__list">
+      {
+        p.items.map((item, i) => (
+          <article class:list={['project card reveal', { 'project--rev': i % 2 === 1 }]} aria-labelledby={`p-${item.id}`}>
+            <div class="project__vis" data-tilt>
+              <div class="vis-glow" aria-hidden="true" />
+              <span class="project__tag">{item.tag}</span>
+              <div class="tilt" data-tilt-target>
+                {item.device === 'phone' ? (
+                  <div class="device-phone">
+                    <Image src={images[item.id]} alt={item.imageAlt} width={460} loading="lazy" decoding="async" />
+                  </div>
+                ) : (
+                  <div class="device-browser">
+                    <div class="device-browser__bar" aria-hidden="true">
+                      <i /><i /><i />
+                      <span class="device-browser__url">{new URL(item.demoUrl).host}</span>
+                    </div>
+                    <Image src={images[item.id]} alt={item.imageAlt} width={800} loading="lazy" decoding="async" />
+                  </div>
+                )}
+              </div>
+              <a class="peek" href={item.demoUrl} target="_blank" rel="noopener noreferrer">
+                {item.peek} ↗
+              </a>
+            </div>
+
+            <div class="project__body">
+              <h3 id={`p-${item.id}`} class="project__name">{item.name}</h3>
+              <p class="project__obj">
+                <strong>{p.objectiveLabel}</strong> {item.objective}
+              </p>
+              <ul class="feat">
+                {item.features.map((f) => <li>{f}</li>)}
+              </ul>
+              <ul class="chips" style="list-style:none;padding:0" aria-label="Stack">
+                {item.tech.map((x) => <li class="chip chip--solid">{x}</li>)}
+              </ul>
+              <div class="project__links">
+                <a class="btn btn--primary btn--sm shine" href={item.demoUrl} target="_blank" rel="noopener noreferrer">
+                  {p.demo}
+                  <Icon name="arrow-diag" size={16} class="arr arr--diag" />
+                  <span class="sr-only">— {item.name}</span>
+                </a>
+                <a class="btn btn--ghost btn--sm" href={item.codeUrl} target="_blank" rel="noopener noreferrer">
+                  <Icon name="code" size={16} />
+                  {p.code}
+                  <span class="sr-only">— {item.name}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

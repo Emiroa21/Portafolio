@@ -1,0 +1,60 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import type { Dictionary } from '../i18n';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const e = t.experience;
+---
+
+<section id="experience" class="section section--tint" aria-labelledby="exp-title">
+  <div class="wrap">
+    <SectionLabel text={e.label} />
+    <h2 id="exp-title" class="sec-title reveal">{e.title}</h2>
+    <div class="timeline">
+      <div class="timeline__rail" aria-hidden="true"></div>
+      <div class="timeline__fill" aria-hidden="true"></div>
+      <ol class="timeline__list">
+      {
+        e.jobs.map((job) => (
+          <li class="job card reveal-l">
+            <span class:list={['job__node', { 'job__node--live live': job.current }]} aria-hidden="true" />
+            <div class="job__head">
+              <div>
+                {job.current && <span class="job__badge">{e.head}</span>}
+                <h3 class="job__role">{job.role}</h3>
+                <p class="job__company">{job.company}</p>
+              </div>
+              <p class="job__period">{job.period}</p>
+            </div>
+            <ul class="job__list">
+              {job.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+            <ul class="chips" style="list-style:none;padding:0" aria-label="Stack">
+              {job.tech.map((x) => <li class="chip">{x}</li>)}
+            </ul>
+            {job.clients.length > 0 && (
+              <div class="clients">
+                <p class="clients__label">
+                  {e.clientsLabel} <span class="muted">{e.clientsHint}</span>
+                </p>
+                <div class="marquee" tabindex="0" aria-label={job.clients.join(', ')}>
+                  <div class="marquee__track" aria-hidden="true">
+                    {[0, 1].map(() =>
+                      job.clients.map((c) => (
+                        <>
+                          <span>{c}</span>
+                          <span class="sep">/</span>
+                        </>
+                      )),
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+          </li>
+        ))
+      }
+      </ol>
+    </div>
+  </div>
+</section>

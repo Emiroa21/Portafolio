@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from './Loader.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Skills from './Skills.astro';
+import Projects from './Projects.astro';
+import Cta from './Cta.astro';
+import Education from './Education.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+import WhatsApp from './WhatsApp.astro';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<Base locale={locale}>
+  <Loader t={t} />
+  <Header t={t} locale={locale} />
+  <main id="main">
+    <Hero t={t} />
+    <About t={t} />
+    <Experience t={t} />
+    <Skills t={t} />
+    <Projects t={t} />
+    <Cta t={t} />
+    <Education t={t} />
+    <Contact t={t} />
+  </main>
+  <Footer t={t} locale={locale} />
+  <WhatsApp t={t} />
+</Base>
+
+<script>
+  import { init } from '../scripts/main';
+  document.addEventListener('astro:page-load', init);
+</script>

@@ -1,0 +1,48 @@
+---
+import { localePath, asset, type Dictionary, type Locale } from '../i18n';
+import { site } from '../data/site';
+interface Props { t: Dictionary; locale: Locale }
+const { t, locale } = Astro.props;
+const f = t.footer;
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid reveal">
+      <div class="footer__col">
+        <span class="footer__name">{site.name}</span>
+        <span class="muted">{f.role}</span>
+        <span class="mono muted" style="font-size:13px">{f.location}</span>
+      </div>
+      <nav class="footer__col" aria-label={t.a11y.secondaryNav}>
+        <span class="footer__title">{f.navTitle}</span>
+        <ul>
+          {t.nav.slice(1).map((n) => <li><a href={`#${n.id}`}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <span class="footer__title">{f.socialTitle}</span>
+        <ul>
+          <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href={`mailto:${site.email}`}>{f.email}</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <span class="footer__title">{f.languageTitle}</span>
+        <ul>
+          <li>
+            <a href={localePath('es')} hreflang="es" lang="es" data-lang-switch="es" aria-current={locale === 'es' ? 'true' : undefined} style={locale === 'es' ? 'color:#F5F7F9;font-weight:600' : undefined}>Español</a>
+            {' · '}
+            <a href={localePath('en')} hreflang="en" lang="en" data-lang-switch="en" aria-current={locale === 'en' ? 'true' : undefined} style={locale === 'en' ? 'color:#F5F7F9;font-weight:600' : undefined}>English</a>
+          </li>
+          <li><a href={asset(t.cv.file)} download={t.cv.downloadName}>{f.cv}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {site.year} {site.shortName}. {f.rights}</span>
+      <a href="#home">{f.top}</a>
+    </div>
+  </div>
+</footer>

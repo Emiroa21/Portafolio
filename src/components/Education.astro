@@ -1,0 +1,35 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import type { Dictionary } from '../i18n';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const e = t.education;
+---
+
+<section id="education" class="section" aria-labelledby="edu-title">
+  <div class="wrap">
+    <SectionLabel text={e.label} />
+    <h2 id="edu-title" class="sec-title reveal">{e.title}</h2>
+    <div class="edu__grid">
+      {
+        e.items.map((item) => (
+          <article class="edu card reveal">
+            {item.ongoing ? (
+              <span class="edu__status">
+                <span class="edu__dot live" aria-hidden="true" />
+                {e.ongoing}
+              </span>
+            ) : (
+              <span class="edu__status edu__status--done">✓ {e.done}</span>
+            )}
+            <h3 class="edu__title">{item.title}</h3>
+            <p class="edu__school">{item.school}</p>
+            <p class="edu__period">{item.period}</p>
+            {item.note && <p class="edu__note">{item.note}</p>}
+          </article>
+        ))
+      }
+    </div>
+    <p class="pending pending--plain" style="margin-top:20px">{e.pending}</p>
+  </div>
+</section>

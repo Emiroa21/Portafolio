@@ -1,0 +1,101 @@
+---
+import Icon from './Icon.astro';
+import SectionLabel from './SectionLabel.astro';
+import type { Dictionary } from '../i18n';
+import { site } from '../data/site';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const c = t.contact;
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const messages = {
+  ...c.errors,
+  sending: c.sending,
+  send: c.send,
+  tooFast: c.tooFast,
+  subjectPrefix: c.subjectPrefix,
+  counter: c.counter,
+};
+---
+
+<section id="contact" class="section section--tint" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <div class="contact__copy reveal-l">
+      <SectionLabel text={c.label} />
+      <h2 id="contact-title" class="contact__title">{c.title}</h2>
+      <p class="muted" style="font-size:17px;line-height:1.6">{c.text}</p>
+      <ul class="contact__links">
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a></li>
+        <li><a href={site.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" />{site.linkedinLabel}</a></li>
+        <li><a href={site.github} target="_blank" rel="noopener noreferrer"><Icon name="github" />{site.githubLabel}</a></li>
+      </ul>
+    </div>
+
+    <form
+      class="form card reveal"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      novalidate
+      aria-label={c.formLabel}
+      data-contact
+      data-state="idle"
+      data-key={accessKey}
+      data-messages={JSON.stringify(messages)}
+    >
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="from_name" value={`${c.subjectPrefix} · ${site.shortName}`} />
+      <input type="hidden" name="subject" value="" data-subject />
+      <!-- Anti-spam: campo trampa invisible para personas -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="form__row">
+        <div class="field" data-field="name">
+          <label for="f-name">{c.fields.name.label}</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder={c.fields.name.placeholder} required minlength="2" maxlength="80" aria-describedby="f-name-err" />
+          <span class="field__error" id="f-name-err" role="alert"></span>
+        </div>
+        <div class="field" data-field="email">
+          <label for="f-email">{c.fields.email.label}</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder={c.fields.email.placeholder} required maxlength="120" aria-describedby="f-email-err" />
+          <span class="field__error" id="f-email-err" role="alert"></span>
+        </div>
+      </div>
+      <div class="field" data-field="topic">
+        <label for="f-topic">{c.fields.subject.label}</label>
+        <input id="f-topic" name="topic" type="text" placeholder={c.fields.subject.placeholder} required maxlength="120" aria-describedby="f-topic-err" />
+        <span class="field__error" id="f-topic-err" role="alert"></span>
+      </div>
+      <div class="field" data-field="message">
+        <label for="f-message">{c.fields.message.label}</label>
+        <textarea id="f-message" name="message" rows="5" placeholder={c.fields.message.placeholder} required minlength="10" maxlength="1000" aria-describedby="f-message-err f-message-count"></textarea>
+        <span class="field__error" id="f-message-err" role="alert"></span>
+        <span class="field__count" id="f-message-count" aria-live="polite" data-count>{c.counter.replace('{n}', '0')}</span>
+      </div>
+
+      <div class="form__foot">
+        <span class="form__spam"><Icon name="shield" size={14} />{c.spam}</span>
+        <button class="btn btn--primary shine" type="submit">
+          <span class="spinner" aria-hidden="true"></span>
+          <span data-label>{c.send}</span>
+        </button>
+      </div>
+
+      <div aria-live="polite">
+        <div class="status status--ok">
+          <Icon name="check" size={20} />
+          <div><strong>{c.successTitle}</strong><p>{c.successText}</p></div>
+        </div>
+        <div class="status status--err">
+          <Icon name="close" size={20} />
+          <div>
+            <strong>{c.errorTitle}</strong>
+            <p><span data-error-text>{c.errorText}</span> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+        </div>
+      </div>
+      <template data-not-configured>{c.notConfigured}</template>
+      <template data-error-default>{c.errorText}</template>
+    </form>
+  </div>
+</section>

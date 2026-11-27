@@ -1,0 +1,95 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { getDictionary, localePath, asset, locales, defaultLocale, type Locale } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const siteUrl = Astro.site ?? new URL('http://localhost:4321');
+const abs = (path: string) => new URL(path, siteUrl).href;
+const canonical = abs(localePath(locale));
+const ogImage = abs(asset('og.png'));
+const otherLocale = locales.find((l) => l !== locale)!;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: locale === 'es' ? 'Desarrollador web' : 'Web Developer',
+  url: canonical,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Ciudad de México', addressCountry: 'MX' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad ICEL' },
+  worksFor: { '@type': 'Organization', name: 'ABCW' },
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: ['WordPress', 'JavaScript', 'TypeScript', 'React', 'Astro', 'PHP', 'Supabase', 'HubSpot'],
+};
+---
+
+<!doctype html>
+<html lang={t.htmlLang} data-locale={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#131A28" />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={abs(localePath(l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(localePath(defaultLocale))} />
+
+    <!-- Open Graph / redes -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:locale:alternate" content={getDictionary(otherLocale).ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <!--
+      Antes de pintar: 1) respeta el idioma elegido antes (localStorage),
+      2) muestra el preloader solo en la primera visita de la sesión.
+    -->
+    <script is:inline define:vars={{ locale, esPath: localePath('es'), enPath: localePath('en') }}>
+      (function () {
+        try {
+          var pref = localStorage.getItem('lang');
+          if (locale === 'es' && pref === 'en' && !/[?&]lang=es/.test(location.search)) {
+            location.replace(enPath + location.hash);
+            return;
+          }
+          localStorage.setItem('lang', locale);
+          if (sessionStorage.getItem('seen')) document.documentElement.classList.add('seen');
+          sessionStorage.setItem('seen', '1');
+        } catch (e) {}
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.a11y.skip}</a>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

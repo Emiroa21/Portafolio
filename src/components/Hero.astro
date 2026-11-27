@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+import { asset, type Dictionary } from '../i18n';
+import { site } from '../data/site';
+
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+
+const [first, second, ...rest] = site.name.split(' ');
+const lines = [
+  [first, second],
+  rest,
+];
+
+// Tiempos de la terminal (segundos después de que termina la entrada)
+let cursor = 0.6;
+const term = t.hero.terminal.map((l) => {
+  const cmdAt = cursor;
+  const typeDur = l.cmd.length * 0.055;
+  const outAt = cmdAt + typeDur + 0.15;
+  cursor = outAt + 0.35;
+  return { ...l, cmdAt, outAt };
+});
+const caretAt = cursor;
+let wi = 0;
+---
+
+<section id="home" class="hero wrap" aria-labelledby="hero-title">
+  <span class="dot" aria-hidden="true" style="left:4%;top:14%"></span>
+  <span class="dot" aria-hidden="true" style="left:46%;top:8%;width:4px;height:4px;animation-delay:1.4s"></span>
+  <span class="dot" aria-hidden="true" style="left:52%;top:80%;animation-delay:2.2s"></span>
+  <span class="dot" aria-hidden="true" style="left:92%;top:6%;width:4px;height:4px;animation-delay:.6s"></span>
+  <span class="dot" aria-hidden="true" style="left:30%;top:94%;width:5px;height:5px;animation-delay:3s"></span>
+
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__tag fade-up">{t.hero.tag}</p>
+      <h1 id="hero-title" class="hero__name">
+        {
+          lines.map((line, li) => (
+            <>
+              {line.map((word) => (
+                <>
+                  <span class="w">
+                    <span class={li === 1 ? 'alt' : undefined} style={`--i:${wi++}`}>{word}</span>
+                  </span>{' '}
+                </>
+              ))}
+              {li === 0 && <br />}
+            </>
+          ))
+        }
+      </h1>
+      <p class="hero__build fade-up" style="--dd:.5s">
+        {t.hero.buildWith}{' '}
+        <span class="rot">
+          <span class="rot__list">
+            {t.hero.rotating.map((w) => <span>{w}</span>)}
+            <span aria-hidden="true">{t.hero.rotating[0]}</span>
+          </span>
+        </span>
+      </p>
+      <p class="hero__desc fade-up" style="--dd:.65s" set:html={t.hero.description} />
+      <div class="hero__ctas fade-up" style="--dd:.8s">
+        <a class="btn btn--primary shine" href="#projects">
+          {t.hero.ctaProjects}
+          <Icon name="arrow" class="arr" />
+        </a>
+        <a class="btn btn--ghost dl" href={asset(t.cv.file)} download={t.cv.downloadName}>
+          <Icon name="download" class="dl-ico" />
+          {t.hero.ctaCv}
+        </a>
+      </div>
+    </div>
+
+    <div class="term-wrap">
+      <svg class="trace-svg" aria-hidden="true" width="200" height="120" viewBox="0 0 200 120" fill="none" style="left:-90px;top:-50px">
+        <path class="trace" d="M200 100 H120 V40 H0" stroke="rgba(122,150,156,.45)" stroke-width="1.5"></path>
+        <path class="pulse" d="M200 100 H120 V40 H0" stroke="#F5F7F9" stroke-width="2" stroke-linecap="round" style="--td:2s"></path>
+        <circle class="show" cx="120" cy="40" r="3" fill="#7A969C" style="--t:calc(var(--d0) + 1.2s)"></circle>
+      </svg>
+      <svg class="trace-svg" aria-hidden="true" width="220" height="140" viewBox="0 0 220 140" fill="none" style="right:-70px;bottom:-60px">
+        <path class="trace" d="M0 20 H90 V110 H220" stroke="rgba(122,150,156,.45)" stroke-width="1.5" style="--td:.7s"></path>
+        <path class="pulse" d="M0 20 H90 V110 H220" stroke="#F5F7F9" stroke-width="2" stroke-linecap="round" style="--td:3s"></path>
+        <circle class="show" cx="90" cy="110" r="3" fill="#7A969C" style="--t:calc(var(--d0) + 1.6s)"></circle>
+      </svg>
+
+      <div class="term card">
+        <div class="term__bar" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span class="term__title">{t.hero.terminalTitle}</span>
+        </div>
+        <div class="term__body">
+          {
+            term.map((l) => (
+              <div>
+                <div class="show" style={`--t:calc(var(--d0) + ${l.cmdAt.toFixed(2)}s)`}>
+                  <span class="accent" aria-hidden="true">$</span>{' '}
+                  <span class="cmd" style={`--n:${l.cmd.length};--t:calc(var(--d0) + ${l.cmdAt.toFixed(2)}s)`}>{l.cmd}</span>
+                </div>
+                <div class:list={['term__out show', { 'term__out--hi': l.cmd.startsWith('ls') }]} style={`--t:calc(var(--d0) + ${l.outAt.toFixed(2)}s)`}>
+                  {l.out}
+                </div>
+              </div>
+            ))
+          }
+          <div class="show" aria-hidden="true" style={`--t:calc(var(--d0) + ${caretAt.toFixed(2)}s)`}>
+            <span class="accent">$</span> <span class="caret"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <dl class="facts fade-up" style="--dd:1s">
+    {
+      t.hero.facts.map((f) => (
+        <div class="fact">
+          <dt class="fact__label">{f.label}</dt>
+          <dd class="fact__value" style="margin:0;order:-1" data-count={f.value} data-final={f.display}>
+            {f.display}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

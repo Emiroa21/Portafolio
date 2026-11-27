@@ -1,0 +1,88 @@
+---
+import Icon from './Icon.astro';
+import { localePath, asset, type Dictionary, type Locale } from '../i18n';
+import { site } from '../data/site';
+
+interface Props {
+  t: Dictionary;
+  locale: Locale;
+}
+const { t, locale } = Astro.props;
+const langs: { code: Locale; label: string }[] = [
+  { code: 'es', label: 'ES' },
+  { code: 'en', label: 'EN' },
+];
+---
+
+<header class="header">
+  <nav class="nav wrap" aria-label={t.a11y.mainNav}>
+    <a class="brand" href="#home" aria-label={site.shortName}>
+      <span class="brand__mark" aria-hidden="true">&lt;EA/&gt;</span>
+      <span class="brand__name">{site.shortName}</span>
+    </a>
+
+    <ul class="nav__links">
+      {
+        t.nav.map((item, i) => (
+          <li>
+            <a class="navlink" href={`#${item.id}`} data-spy={item.id}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="nav__actions">
+      <div class="lang" role="group" aria-label={t.a11y.language}>
+        {
+          langs.map((l) => (
+            <a
+              class="lang__opt"
+              href={localePath(l.code)}
+              hreflang={l.code}
+              lang={l.code}
+              data-lang-switch={l.code}
+              aria-current={l.code === locale ? 'true' : undefined}
+              aria-label={l.code === locale ? undefined : t.a11y.switchTo}
+            >
+              {l.label}
+            </a>
+          ))
+        }
+      </div>
+      <button class="burger" type="button" aria-label={t.a11y.openMenu} aria-expanded="false" aria-controls="drawer" data-menu-open>
+        <Icon name="menu" size={20} />
+      </button>
+    </div>
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<div class="drawer" id="drawer" data-open="false" role="dialog" aria-modal="true" aria-label={t.a11y.mainNav} hidden>
+  <div class="drawer__top">
+    <span class="brand__mark" aria-hidden="true">&lt;EA/&gt;</span>
+    <button class="burger" style="display:inline-flex" type="button" aria-label={t.a11y.closeMenu} data-menu-close>
+      <Icon name="close" size={20} />
+    </button>
+  </div>
+  <ul class="drawer__list">
+    {
+      t.nav.map((item, i) => (
+        <li>
+          <a class="drawer__link" href={`#${item.id}`} data-menu-link style={`transition-delay:${0.05 + i * 0.05}s`}>
+            <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="drawer__foot">
+    <a class="btn btn--primary dl" href={asset(t.cv.file)} download={t.cv.downloadName} data-menu-link>
+      <Icon name="download" class="dl-ico" />
+      {t.hero.ctaCv}
+    </a>
+  </div>
+</div>

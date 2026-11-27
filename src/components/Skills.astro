@@ -1,0 +1,57 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import BrandIcon from './BrandIcon.astro';
+import Icon from './Icon.astro';
+import type { Dictionary } from '../i18n';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const s = t.skills;
+---
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="wrap">
+    <SectionLabel text={s.label} />
+    <div class="skills__head reveal">
+      <h2 id="skills-title" class="sec-title">{s.title}</h2>
+      <p>{s.intro}</p>
+    </div>
+
+    <div class="skills__box reveal-zoom" data-tabs>
+      <div class="tabs" role="tablist" aria-label={s.tablistLabel}>
+        {
+          s.categories.map((c, i) => (
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id={`tab-${c.id}`}
+              aria-controls={`panel-${c.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <Icon name="folder" size={16} class="fold" />
+              {c.label}
+            </button>
+          ))
+        }
+      </div>
+      {
+        s.categories.map((c, i) => (
+          <div class="panel" role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} tabindex="0" hidden={i !== 0}>
+            <p class="panel__path">~/stack/{c.label}</p>
+            <ul class="skill-grid">
+              {c.items.map((it, j) => (
+                <li class="skill card" style={`--i:${j}`}>
+                  <span class="skill__icon">
+                    <BrandIcon slug={it.icon} abbr={it.abbr} />
+                  </span>
+                  <span class="skill__name">{it.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

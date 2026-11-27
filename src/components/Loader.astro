@@ -1,0 +1,14 @@
+---
+import type { Dictionary } from '../i18n';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+---
+
+<div class="loader" aria-hidden="true">
+  <svg width="120" height="80" viewBox="0 0 120 80" fill="none">
+    <rect class="loader__rect" x="2" y="2" width="116" height="76" rx="12" stroke="#7A969C" stroke-width="2"></rect>
+    <text class="loader__text" x="60" y="49" text-anchor="middle" fill="#F5F7F9" font-family="JetBrains Mono Variable, monospace" font-size="22">&lt;EA/&gt;</text>
+  </svg>
+  <div class="loader__bar"><div class="loader__fill"></div></div>
+  <p class="loader__log">{t.loader}</p>
+</div>

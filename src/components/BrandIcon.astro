@@ -1,0 +1,29 @@
+---
+/**
+ * Ícono de marca desde simple-icons, resuelto en build (no añade JS al cliente).
+ * Si la marca no existe, muestra una abreviatura.
+ */
+import * as icons from 'simple-icons';
+
+interface Props {
+  slug?: string;
+  abbr?: string;
+  title?: string;
+}
+
+const { slug, abbr, title } = Astro.props;
+type SimpleIcon = { slug: string; path: string; title: string };
+const list = Object.values(icons) as unknown as SimpleIcon[];
+const icon = slug ? list.find((i) => i && i.slug === slug) : undefined;
+---
+
+{
+  icon ? (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" width="100%" height="100%">
+      {title && <title>{title}</title>}
+      <path d={icon.path} />
+    </svg>
+  ) : (
+    <span aria-hidden="true">{abbr ?? '•'}</span>
+  )
+}

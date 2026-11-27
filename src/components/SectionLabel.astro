@@ -1,0 +1,9 @@
+---
+/** Etiqueta mono de sección que se "teclea" al entrar en pantalla. */
+interface Props { text: string; class?: string }
+const { text, class: className } = Astro.props;
+---
+
+<p class:list={['sec-label', className]}>
+  <span class="sec-label__text" style={`--n:${[...text].length}`}>{text}</span>
+</p>

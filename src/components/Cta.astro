@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import SectionLabel from './SectionLabel.astro';
+import { asset, type Dictionary } from '../i18n';
+import { whatsappUrl } from '../data/site';
+interface Props { t: Dictionary }
+const { t } = Astro.props;
+const c = t.cta;
+---
+
+<section class="section" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="beam reveal-zoom">
+      <div class="cta">
+        <div class="cta__deco" aria-hidden="true">{'{ }'}</div>
+        <div class="cta__copy">
+          <SectionLabel text={c.label} class="cta__label" />
+          <h2 id="cta-title" class="cta__title">{c.title1}<br /><span>{c.title2}</span></h2>
+          <p class="cta__text">{c.text}</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--light cta__wa shine" href={whatsappUrl(t.whatsapp.text)} target="_blank" rel="noopener noreferrer">
+            <span style="display:flex;align-items:center;gap:12px">
+              <span style="width:24px;height:24px;display:inline-flex"><BrandIcon slug="whatsapp" /></span>
+              {c.whatsapp}
+            </span>
+            <Icon name="arrow" size={20} class="arr" />
+          </a>
+          <div class="cta__row">
+            <a class="btn btn--ghost" href="#contact">{c.message}</a>
+            <a class="btn btn--ghost dl" href={asset(t.cv.file)} download={t.cv.downloadName}>
+              <Icon name="download" size={16} class="dl-ico" />{c.cv}
+            </a>
+          </div>
+          <p class="cta__note">{c.note}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
