@@ -58,9 +58,8 @@ export const es = {
     paragraphs: [
       'Soy Ingeniero en Sistemas Computacionales por la Universidad ICEL. Empecé en junio de 2025 como IT Trainee en ABCW y hoy soy Programador Jr: desarrollo y mantengo landing pages, sitios corporativos y tiendas en línea en WordPress para marcas como CONTPAQi, Maserati y APsystems, integro APIs de punto de venta y construyo herramientas internas.',
       'Mi trabajo no termina en el código: también migro sitios, asesoro en hosting y dominios y capacito a los clientes para que administren su propio sitio. Fuera del trabajo desarrollo aplicaciones con React, TypeScript y Supabase, y estudio la Maestría en Gestión de Proyectos.',
+      'A corto plazo quiero seguir adquiriendo experiencia; a futuro, mi meta es fundar mi propia agencia de desarrollo web.',
     ],
-    pending:
-      '[PENDIENTE DE CONFIRMAR] Objetivos profesionales y motivaciones: el CV no los menciona.',
     profileFile: 'perfil.json',
     profile: [
       { key: 'ubicacion', value: '"Ciudad de México"' },

@@ -59,9 +59,8 @@ export const en: Dictionary = {
     paragraphs: [
       'I hold a degree in Computer Systems Engineering from Universidad ICEL. I joined ABCW as an IT Trainee in June 2025 and I am now a Junior Developer: I build and maintain landing pages, corporate websites and online stores on WordPress for brands such as CONTPAQi, Maserati and APsystems, integrate point-of-sale APIs and develop internal tools.',
       'My work goes beyond code: I also migrate websites, advise clients on hosting and domains, and train them to manage their own sites. Outside of work I build applications with React, TypeScript and Supabase, and I am pursuing a Master’s degree in Project Management.',
+      'In the short term I want to keep gaining experience; in the long run, my goal is to start my own web development agency.',
     ],
-    pending:
-      '[PENDING CONFIRMATION] Career goals and motivations: not mentioned in the CV.',
     profileFile: 'profile.json',
     profile: [
       { key: 'location', value: '"Mexico City"' },

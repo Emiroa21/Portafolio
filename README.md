@@ -48,7 +48,6 @@ public/cv/       CV en PDF que se descarga desde el sitio
 
 ## Pendientes de confirmar
 
-- Objetivos profesionales y motivaciones (sección Sobre mí).
 - Nivel de inglés.
 - Certificaciones o cursos adicionales.
 - Versión del CV en inglés (por ahora la versión EN descarga el CV en español).
