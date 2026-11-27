@@ -6,7 +6,9 @@ const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 
 // URL pública del sitio (necesaria para canonical, hreflang y Open Graph).
 // Defínela en `.env` con SITE_URL cuando tengas el dominio definitivo.
-const site = env.SITE_URL || 'http://localhost:4321';
+// En Vercel, si no hay SITE_URL, se usa el dominio de producción del proyecto.
+const vercelUrl = env.VERCEL_PROJECT_PRODUCTION_URL && `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
+const site = env.SITE_URL || vercelUrl || 'http://localhost:4321';
 // Para GitHub Pages en un repo de proyecto usa BASE_PATH=/Portafolio
 const base = env.BASE_PATH || '/';
 

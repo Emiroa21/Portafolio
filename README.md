@@ -5,7 +5,7 @@ Diseño: **Propuesta A · Blueprint nocturno**.
 
 ## Requisitos
 
-- Node.js 20 o superior
+- Node.js 22.23.4 o superior
 
 ## Comandos
 
@@ -26,6 +26,13 @@ Copia `.env.example` a `.env` y completa:
 - `BASE_PATH`: solo si publicas en GitHub Pages dentro de un repositorio de proyecto (`/Portafolio`).
 
 En Vercel o Netlify, agrega esas mismas variables en el panel del proyecto.
+
+## Publicar en Vercel
+
+1. En [vercel.com/new](https://vercel.com/new), importa el repositorio `Emiroa21/Portafolio` (Vercel detecta Astro solo).
+2. En **Environment Variables** agrega `PUBLIC_WEB3FORMS_KEY`. `SITE_URL` es opcional: sin ella se usa el dominio `*.vercel.app` del proyecto.
+3. Pulsa **Deploy**. Cada `git push` a `Principal` vuelve a publicar el sitio.
+4. Si cambias una variable, vuelve a desplegar desde **Deployments → Redeploy**.
 
 ## Estructura
 
