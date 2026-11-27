@@ -46,8 +46,6 @@ public/cv/       CV en PDF que se descarga desde el sitio
 - El idioma elegido se guarda en el navegador y se respeta al volver.
 - Cada idioma tiene su propio título, descripción, `lang`, canonical y Open Graph.
 
-## Pendientes de confirmar
+## Notas
 
-- Nivel de inglés.
-- Certificaciones o cursos adicionales.
-- Versión del CV en inglés (por ahora la versión EN descarga el CV en español).
+- La versión en inglés descarga el CV en español (el botón lo indica).

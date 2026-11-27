@@ -67,7 +67,7 @@ export const en: Dictionary = {
       { key: 'degree', value: '"B.Eng. Computer Systems"' },
       { key: 'gpa', value: '8.8' },
       { key: 'studying', value: '"Master’s in Project Management"' },
-      { key: 'languages', value: '["Spanish (native)", "English: [pending]"]' },
+      { key: 'languages', value: '["Spanish (native)"]' },
       { key: 'focus', value: '["WordPress", "JavaScript", "React"]' },
     ],
   },
@@ -270,7 +270,6 @@ export const en: Dictionary = {
         note: 'Social service at the Tlalpan borough government: IT support and computer maintenance.',
       },
     ],
-    pending: '[PENDING CONFIRMATION] Any certifications or additional courses? None are listed in the CV.',
   },
   contact: {
     label: '06 — contact',

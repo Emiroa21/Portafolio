@@ -66,7 +66,7 @@ export const es = {
       { key: 'titulo', value: '"Ing. Sistemas Computacionales"' },
       { key: 'promedio', value: '8.8' },
       { key: 'estudiando', value: '"Maestría en Gestión de Proyectos"' },
-      { key: 'idiomas', value: '["Español (nativo)", "Inglés: [pendiente]"]' },
+      { key: 'idiomas', value: '["Español (nativo)"]' },
       { key: 'enfoque', value: '["WordPress", "JavaScript", "React"]' },
     ],
   },
@@ -270,7 +270,6 @@ export const es = {
         note: 'Servicio social en la Alcaldía de Tlalpan: soporte técnico y mantenimiento de equipos de cómputo.',
       },
     ],
-    pending: '[PENDIENTE DE CONFIRMAR] ¿Certificaciones o cursos adicionales? El CV no incluye ninguno.',
   },
   contact: {
     label: '06 — contacto',
