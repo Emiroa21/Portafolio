@@ -22,7 +22,7 @@ Diseño: **Propuesta A · Blueprint nocturno**.
 Copia `.env.example` a `.env` y completa:
 
 - `SITE_URL`: dominio final (para canonical, hreflang, Open Graph y sitemap).
-- `PUBLIC_WEB3FORMS_KEY`: clave de [Web3Forms](https://web3forms.com) para que el formulario de contacto envíe los mensajes a tu correo. Sin ella, el formulario valida pero muestra un aviso con tu correo como alternativa.
+- `PUBLIC_WEB3FORMS_KEY` (opcional): clave de [Web3Forms](https://web3forms.com). La clave actual ya está en `src/data/site.ts` (es pública por diseño); esta variable solo sirve para reemplazarla.
 - `BASE_PATH`: solo si publicas en GitHub Pages dentro de un repositorio de proyecto (`/Portafolio`).
 
 En Vercel o Netlify, agrega esas mismas variables en el panel del proyecto.
@@ -30,7 +30,7 @@ En Vercel o Netlify, agrega esas mismas variables en el panel del proyecto.
 ## Publicar en Vercel
 
 1. En [vercel.com/new](https://vercel.com/new), importa el repositorio `Emiroa21/Portafolio` (Vercel detecta Astro solo).
-2. En **Environment Variables** agrega `PUBLIC_WEB3FORMS_KEY`. `SITE_URL` es opcional: sin ella se usa el dominio `*.vercel.app` del proyecto.
+2. No hace falta ninguna variable. `SITE_URL` es opcional: sin ella se usa el dominio `*.vercel.app` del proyecto.
 3. Pulsa **Deploy**. Cada `git push` a `Principal` vuelve a publicar el sitio.
 4. Si cambias una variable, vuelve a desplegar desde **Deployments → Redeploy**.
 

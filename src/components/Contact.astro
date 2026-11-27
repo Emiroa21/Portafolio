@@ -6,7 +6,7 @@ import { site } from '../data/site';
 interface Props { t: Dictionary }
 const { t } = Astro.props;
 const c = t.contact;
-const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || site.web3formsKey;
 const messages = {
   ...c.errors,
   sending: c.sending,
